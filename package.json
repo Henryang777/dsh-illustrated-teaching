@@ -1,0 +1,59 @@
+{
+  "name": "dsh-illustrated-teaching",
+  "version": "1.0.0",
+  "description": "图解教学（Illustrated Teaching）：DeepSeek Harness 插件，把任何知识点自动渲染成精美图解画廊——8 套模板、真实图片检索、一键导出，专为本科阶段学习设计",
+  "type": "module",
+  "main": "./.dsh-plugin/index.mjs",
+  "exports": {
+    ".": "./.dsh-plugin/index.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc && esbuild src/index.ts --bundle --platform=node --format=esm --external:playwright --external:schemastery --outfile=.dsh-plugin/index.mjs",
+    "build:watch": "tsc --watch",
+    "smoke": "node --experimental-vm-modules ./test/smoke.mjs",
+    "demo": "node --experimental-vm-modules ./examples/pn-junction.mjs",
+    "bundle": "esbuild src/index.ts --bundle --platform=node --format=esm --external:playwright --external:schemastery --outfile=.dsh-plugin/index.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "illustration",
+    "teaching",
+    "visualization",
+    "xiaohongshu"
+  ],
+  "author": "Henryang777",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "esbuild": "^0.28.1"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "schemastery": "^3.18.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Henryang777/dsh-illustrated-teaching"
+  },
+  "homepage": "https://github.com/Henryang777/dsh-illustrated-teaching#readme",
+  "bugs": "https://github.com/Henryang777/dsh-illustrated-teaching/issues",
+  "files": [
+    ".dsh-plugin/index.mjs",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ]
+}

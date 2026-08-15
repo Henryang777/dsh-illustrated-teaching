@@ -1,0 +1,8 @@
+# 依赖与本地产物
+node_modules/
+test-output/
+*.log
+.DS_Store
+
+# 注意：.dsh-plugin/（构建产物）会被刻意提交——
+# GitHub tarball 安装不会执行构建步骤，插件必须开箱即用。

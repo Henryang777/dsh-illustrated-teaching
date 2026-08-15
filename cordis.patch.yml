@@ -1,0 +1,5 @@
+# dsh-illustrated-teaching Cordis patch
+# 向 web 组合挂载图解知识讲解服务
+- insert:
+    - id: illustrated-teaching
+      name: dsh-illustrated-teaching
